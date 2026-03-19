@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoa Mai Vàng - Đại lý Bảo hiểm Generali | Hà Nam - Nam Định - Ninh Bình</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C8102E;
+            --primary-dark: #9B0D23;
+            --gold: #DAA520;
+            --gold-light: #F5D76E;
+            --dark: #1a1a2e;
+            --dark-2: #16213e;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray: #6c757d;
+            --text: #333333;
+            --gradient-red: linear-gradient(135deg, #C8102E 0%, #9B0D23 100%);
+            --gradient-gold: linear-gradient(135deg, #DAA520 0%, #F5D76E 50%, #DAA520 100%);
+            --gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .navbar-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 24px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            height: 44px; width: auto;
+        }
+        .logo-text { font-size: 18px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+        .logo-text span { display: block; font-size: 11px; font-weight: 500; color: var(--gray); letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text); font-weight: 500; font-size: 14px;
+            transition: color 0.3s; position: relative;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--gradient-red); color: white; padding: 10px 24px;
+            border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px;
+            transition: all 0.3s; box-shadow: 0 4px 15px rgba(200,16,46,0.3);
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(200,16,46,0.4); }
+        .menu-toggle { display: none; cursor: pointer; font-size: 24px; color: var(--dark); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+            display: flex; align-items: center;
+            position: relative; overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero-bg-img {
+            position: absolute; inset: 0; z-index: 0;
+            background: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&q=80') center/cover;
+            opacity: 0.12;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(200,16,46,0.2) 0%, transparent 70%);
+            border-radius: 50%; z-index: 1;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(218,165,32,0.15) 0%, transparent 70%);
+            border-radius: 50%; z-index: 1;
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto; padding: 60px 24px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+            position: relative; z-index: 2;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(218,165,32,0.15); border: 1px solid rgba(218,165,32,0.3);
+            color: var(--gold-light); padding: 8px 20px; border-radius: 50px;
+            font-size: 13px; font-weight: 500; margin-bottom: 24px;
+        }
+        .hero-badge i { color: var(--gold); }
+        .hero h1 {
+            font-size: 48px; font-weight: 900; color: white; line-height: 1.15;
+            margin-bottom: 20px;
+        }
+        .hero h1 .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px;
+            line-height: 1.7; max-width: 500px;
+        }
+        .hero-stats { display: flex; gap: 32px; margin-bottom: 36px; }
+        .hero-stat { text-align: center; }
+        .hero-stat-num { font-size: 36px; font-weight: 800; color: var(--gold-light); line-height: 1; }
+        .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--gradient-red); color: white; padding: 16px 36px;
+            border-radius: 50px; text-decoration: none; font-weight: 700;
+            font-size: 16px; display: inline-flex; align-items: center; gap: 10px;
+            transition: all 0.3s; border: none; cursor: pointer;
+            box-shadow: 0 8px 30px rgba(200,16,46,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(200,16,46,0.5); }
+        .btn-outline {
+            background: transparent; color: white; padding: 16px 36px;
+            border-radius: 50px; text-decoration: none; font-weight: 600;
+            font-size: 16px; display: inline-flex; align-items: center; gap: 10px;
+            border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s; cursor: pointer;
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        /* Hero right - image collage */
+        .hero-visual { position: relative; }
+        .hero-img-main {
+            width: 100%; max-width: 480px; border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            overflow: hidden; position: relative;
+        }
+        .hero-img-main img { width: 100%; height: 420px; object-fit: cover; display: block; }
+        .hero-img-main .overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(26,26,46,0.9));
+            padding: 24px; color: white;
+        }
+        .hero-img-main .overlay h3 { font-size: 20px; font-weight: 700; }
+        .hero-img-main .overlay p { font-size: 13px; opacity: 0.8; }
+        .hero-float-card {
+            position: absolute; background: white; border-radius: 16px;
+            padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; align-items: center; gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .hero-float-card.card-1 { top: 20px; right: -20px; animation-delay: 0s; }
+        .hero-float-card.card-2 { bottom: 40px; left: -30px; animation-delay: 1.5s; }
+        .hero-float-card .fc-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .hero-float-card .fc-text .val { font-size: 18px; font-weight: 700; color: var(--dark); }
+        .hero-float-card .fc-text .lbl { font-size: 11px; color: var(--gray); }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== PARTNER STRIP ===== */
+        .partner-strip {
+            background: white; padding: 24px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .partner-strip-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;
+        }
+        .partner-strip span { font-size: 13px; color: var(--gray); font-weight: 500; white-space: nowrap; }
+        .partner-logos { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; justify-content: center; }
+        .partner-logos .p-item {
+            background: var(--gray-light); padding: 10px 24px; border-radius: 10px;
+            font-size: 14px; font-weight: 700; color: var(--dark); white-space: nowrap;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .partner-logos .p-item img { height: 24px; width: auto; }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section { padding: 100px 24px; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary); font-size: 13px; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+        }
+        .section-tag i { font-size: 10px; }
+        .section-title { font-size: 40px; font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 16px; }
+        .section-subtitle { font-size: 17px; color: var(--gray); max-width: 600px; margin: 0 auto; }
+
+        /* ===== ABOUT ===== */
+        .about { background: var(--gray-light); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image-wrap { position: relative; }
+        .about-image-wrap .main-img {
+            width: 100%; border-radius: 24px; overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .about-image-wrap .main-img img { width: 100%; height: 450px; object-fit: cover; display: block; }
+        .about-image-wrap .accent-card {
+            position: absolute; bottom: -30px; right: -20px;
+            background: var(--gradient-red); color: white;
+            border-radius: 16px; padding: 24px 32px;
+            box-shadow: 0 15px 40px rgba(200,16,46,0.3);
+        }
+        .about-image-wrap .accent-card .num { font-size: 48px; font-weight: 900; line-height: 1; }
+        .about-image-wrap .accent-card .lbl { font-size: 14px; opacity: 0.9; }
+        .about-content h3 { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
+        .about-content p { color: var(--gray); font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .about-feat {
+            display: flex; align-items: center; gap: 12px;
+            padding: 16px; background: white; border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .about-feat i { color: var(--primary); font-size: 20px; width: 24px; }
+        .about-feat span { font-size: 14px; font-weight: 500; color: var(--dark); }
+
+        /* ===== PRODUCTS ===== */
+        .products { background: white; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .product-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s; border: 1px solid #f0f0f0; position: relative;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .product-card.featured { border: 2px solid var(--primary); }
+        .product-card.featured .product-badge {
+            position: absolute; top: 16px; right: 16px; z-index: 5;
+            background: var(--primary); color: white; padding: 4px 14px;
+            border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+        }
+        .product-img { width: 100%; height: 200px; overflow: hidden; position: relative; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover .product-img img { transform: scale(1.08); }
+        .product-img .product-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.5));
+            padding: 16px; display: flex; align-items: flex-end;
+        }
+        .product-header { padding: 24px 24px 12px; }
+        .product-icon {
+            width: 50px; height: 50px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin-bottom: 12px;
+        }
+        .product-icon.red { background: rgba(200,16,46,0.1); color: var(--primary); }
+        .product-icon.gold { background: rgba(218,165,32,0.1); color: var(--gold); }
+        .product-icon.blue { background: rgba(15,52,96,0.1); color: var(--dark-2); }
+        .product-card h3 { font-size: 19px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+        .product-card .product-sub { font-size: 13px; color: var(--gray); margin-bottom: 12px; }
+        .product-body { padding: 0 24px 24px; }
+        .product-features { list-style: none; margin-bottom: 16px; }
+        .product-features li {
+            padding: 6px 0; font-size: 13px; color: var(--text);
+            display: flex; align-items: flex-start; gap: 8px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .product-features li:last-child { border: none; }
+        .product-features li i { color: #22c55e; font-size: 13px; margin-top: 3px; flex-shrink: 0; }
+        .product-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+        .product-price .from { font-size: 13px; color: var(--gray); }
+        .product-price .amount { font-size: 26px; font-weight: 800; color: var(--primary); }
+        .product-price .unit { font-size: 13px; color: var(--gray); }
+        .product-btn {
+            display: block; text-align: center; padding: 12px;
+            border-radius: 12px; font-weight: 600; font-size: 14px;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .product-btn.primary { background: var(--gradient-red); color: white; }
+        .product-btn.primary:hover { box-shadow: 0 6px 20px rgba(200,16,46,0.3); }
+        .product-btn.outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .product-btn.outline:hover { background: var(--primary); color: white; }
+
+        /* ===== VITA PRODUCTS GALLERY ===== */
+        .vita-gallery { background: var(--gray-light); }
+        .vita-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .vita-item {
+            border-radius: 16px; overflow: hidden; position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.4s;
+            cursor: pointer;
+        }
+        .vita-item:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .vita-item img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.5s; }
+        .vita-item:hover img { transform: scale(1.05); }
+        .vita-item .vita-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px 16px 16px; color: white;
+        }
+        .vita-item .vita-overlay h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+        .vita-item .vita-overlay p { font-size: 11px; opacity: 0.8; }
+
+        /* ===== WHY US ===== */
+        .why-us {
+            background: var(--dark); color: white; position: relative; overflow: hidden;
+        }
+        .why-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&q=80') center/cover;
+            opacity: 0.07;
+        }
+        .why-us .section-title { color: white; }
+        .why-us .section-subtitle { color: rgba(255,255,255,0.6); }
+        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; z-index: 2; }
+        .why-card {
+            text-align: center; padding: 36px 24px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px; transition: all 0.4s;
+        }
+        .why-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(200,16,46,0.3);
+            transform: translateY(-5px);
+        }
+        .why-card .why-img {
+            width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px;
+            overflow: hidden; border: 3px solid rgba(255,255,255,0.15);
+        }
+        .why-card .why-img img { width: 100%; height: 100%; object-fit: cover; }
+        .why-icon {
+            width: 60px; height: 60px; margin: 0 auto 16px;
+            background: rgba(200,16,46,0.15); border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #ff6b6b;
+        }
+        .why-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+        .why-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+        /* ===== COVERAGE ===== */
+        .coverage { background: white; }
+        .coverage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .coverage-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s; position: relative;
+        }
+        .coverage-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .coverage-card .cov-img { width: 100%; height: 180px; overflow: hidden; }
+        .coverage-card .cov-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .coverage-card:hover .cov-img img { transform: scale(1.05); }
+        .coverage-card .cov-body { padding: 24px; }
+        .coverage-card h4 { font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+        .coverage-card .pop { font-size: 14px; color: var(--gray); margin-bottom: 14px; }
+        .coverage-card .features { text-align: left; }
+        .coverage-card .features li {
+            list-style: none; padding: 6px 0; font-size: 13px; color: var(--text);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .coverage-card .features li i { color: var(--primary); font-size: 12px; }
+
+        /* ===== COMPARISON ===== */
+        .comparison { background: var(--gray-light); }
+        .comparison-table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .comparison-table thead th {
+            background: var(--dark); color: white; padding: 18px 20px;
+            font-size: 14px; font-weight: 600; text-align: center;
+        }
+        .comparison-table thead th:first-child { text-align: left; }
+        .comparison-table thead th.highlight-col { background: var(--primary); }
+        .comparison-table tbody td {
+            padding: 16px 20px; text-align: center; font-size: 14px;
+            border-bottom: 1px solid #f0f0f0; background: white;
+        }
+        .comparison-table tbody td:first-child { text-align: left; font-weight: 600; color: var(--dark); }
+        .comparison-table tbody td.highlight-col { background: #fff5f5; font-weight: 700; color: var(--primary); }
+        .comparison-table tbody tr:last-child td { border-bottom: none; }
+        .comparison-table .advantage {
+            display: inline-block; background: #dcfce7; color: #16a34a;
+            padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+
+        /* ===== PROMOTION ===== */
+        .promo {
+            background: var(--gradient-red); color: white;
+            position: relative; overflow: hidden;
+        }
+        .promo-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1559526324-593bc073d938?w=1920&q=80') center/cover;
+            opacity: 0.1; mix-blend-mode: overlay;
+        }
+        .promo::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .promo-inner {
+            max-width: 1000px; margin: 0 auto; text-align: center;
+            position: relative; z-index: 2;
+        }
+        .promo-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.2); padding: 8px 20px;
+            border-radius: 50px; font-size: 13px; font-weight: 600;
+            margin-bottom: 24px; backdrop-filter: blur(5px);
+        }
+        .promo h2 { font-size: 42px; font-weight: 900; margin-bottom: 16px; }
+        .promo > .promo-inner > p { font-size: 18px; opacity: 0.9; margin-bottom: 36px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .promo-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 36px; }
+        .promo-box {
+            background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+            padding: 28px 20px; text-align: center;
+        }
+        .promo-box .p-icon { font-size: 36px; margin-bottom: 12px; }
+        .promo-box h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .promo-box p { font-size: 13px; opacity: 0.85; }
+        .btn-white {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: white; color: var(--primary); padding: 16px 40px;
+            border-radius: 50px; font-weight: 700; font-size: 16px;
+            text-decoration: none; transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials { background: white; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .testimonial-card {
+            background: var(--gray-light); border-radius: 20px; padding: 32px;
+            transition: all 0.4s; position: relative;
+        }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .testimonial-card .stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; }
+        .testimonial-card .quote {
+            font-size: 15px; color: var(--text); line-height: 1.8;
+            margin-bottom: 20px; font-style: italic;
+        }
+        .testimonial-card .author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-card .avatar {
+            width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+            border: 3px solid var(--primary);
+        }
+        .testimonial-card .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .testimonial-card .author-info .name { font-size: 15px; font-weight: 600; color: var(--dark); }
+        .testimonial-card .author-info .role { font-size: 12px; color: var(--gray); }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--gray-light); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+        .contact-info h3 { font-size: 28px; font-weight: 800; color: var(--dark); margin-bottom: 16px; }
+        .contact-info p { color: var(--gray); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+        .contact-map {
+            width: 100%; height: 200px; border-radius: 16px; overflow: hidden;
+            margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .contact-map img { width: 100%; height: 100%; object-fit: cover; }
+        .contact-items { display: flex; flex-direction: column; gap: 16px; }
+        .contact-item {
+            display: flex; align-items: center; gap: 16px;
+            background: white; padding: 18px; border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .contact-item .ci-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: rgba(200,16,46,0.08); color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .contact-item .ci-text .label { font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+        .contact-item .ci-text .value { font-size: 15px; font-weight: 600; color: var(--dark); }
+        .contact-form {
+            background: white; border-radius: 24px; padding: 36px;
+            box-shadow: var(--shadow);
+        }
+        .contact-form h4 { font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 24px; text-align: center; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 13px 16px; border: 2px solid #e8e8e8;
+            border-radius: 12px; font-size: 14px; font-family: inherit;
+            transition: border-color 0.3s; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-submit {
+            width: 100%; padding: 16px; background: var(--gradient-red); color: white;
+            border: none; border-radius: 12px; font-size: 16px; font-weight: 700;
+            font-family: inherit; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(200,16,46,0.3);
+        }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,16,46,0.4); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark); color: rgba(255,255,255,0.7);
+            padding: 60px 24px 30px;
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer h5 { color: white; font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+        .footer p { font-size: 14px; line-height: 1.8; }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer ul a:hover { color: white; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+            display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+        }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none; transition: all 0.3s;
+        }
+        .footer-social a:hover { background: var(--primary); }
+
+        /* ===== FLOATING CTA ===== */
+        .floating-cta {
+            position: fixed; bottom: 24px; right: 24px; z-index: 999;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .float-btn {
+            width: 56px; height: 56px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: white; text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2); transition: all 0.3s;
+        }
+        .float-btn:hover { transform: scale(1.1); }
+        .float-btn.zalo { background: #0068FF; }
+        .float-btn.phone { background: #22c55e; animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(34,197,94,0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-subtitle { margin: 0 auto 32px; }
+            .hero-stats { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .vita-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-cta { display: none; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 32px; }
+            .hero-stats { flex-direction: column; gap: 16px; }
+            .section-title { font-size: 28px; }
+            .section { padding: 60px 16px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .vita-grid { grid-template-columns: 1fr 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .coverage-grid { grid-template-columns: 1fr; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .promo-boxes { grid-template-columns: 1fr; }
+            .promo h2 { font-size: 28px; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .comparison-table { font-size: 12px; }
+            .comparison-table thead th, .comparison-table tbody td { padding: 10px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a href="#" class="logo">
+            <img src="https://generali.vn/_next/image?url=https%3A%2F%2Fnginx-cms-svc%2Fuploads%2FLOGO_NGANG_W_790f2b57f4.svg&w=256&q=75" alt="Generali Logo" class="logo-icon">
+            <div class="logo-text">
+                HOA MAI VÀNG
+                <span>ĐẠI LÝ GENERALI</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">Về chúng tôi</a></li>
+            <li><a href="#products">Sản phẩm</a></li>
+            <li><a href="#coverage">Khu vực</a></li>
+            <li><a href="#promo">Ưu đãi</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta"><i class="fas fa-phone-alt"></i> Tư vấn miễn phí</a>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="hero-bg-img"></div>
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-shield-alt"></i>
+                Đại lý chính thức Generali Vietnam
+            </div>
+            <h1>
+                Bảo hiểm <span class="highlight">Châu Âu</span><br>
+                Giá cả <span class="highlight">Việt Nam</span>
+            </h1>
+            <p class="hero-subtitle">
+                Công ty TNHH Hoa Mai Vàng — đồng hành cùng gia đình bạn tại Hà Nam, Nam Định & Ninh Bình với giải pháp bảo hiểm thông minh từ Generali, tập đoàn gần 200 năm kinh nghiệm.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">190+</div>
+                    <div class="hero-stat-label">Năm kinh nghiệm</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">4,357+</div>
+                    <div class="hero-stat-label">Tỷ đồng chi trả</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">3 tỉnh</div>
+                    <div class="hero-stat-label">Phủ sóng</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-paper-plane"></i> Nhận tư vấn miễn phí
+                </a>
+                <a href="#products" class="btn-outline">
+                    <i class="fas fa-box-open"></i> Xem sản phẩm
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img-main">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80" alt="Gia đình hạnh phúc">
+                <div class="overlay">
+                    <h3>Bảo vệ gia đình bạn</h3>
+                    <p>Với gần 200 năm kinh nghiệm từ Generali</p>
+                </div>
+            </div>
+            <div class="hero-float-card card-1">
+                <div class="fc-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="fc-text">
+                    <div class="val">1,513,591+</div>
+                    <div class="lbl">Trường hợp chi trả</div>
+                </div>
+            </div>
+            <div class="hero-float-card card-2">
+                <div class="fc-icon" style="background:rgba(200,16,46,0.1);color:var(--primary);">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <div class="fc-text">
+                    <div class="val">50+ bệnh viện</div>
+                    <div class="lbl">Bảo lãnh viện phí</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PARTNER STRIP ===== -->
+<div class="partner-strip">
+    <div class="partner-strip-inner">
+        <span>Đối tác tin cậy:</span>
+        <div class="partner-logos">
+            <div class="p-item">🇮🇹 Generali Group (1831)</div>
+            <div class="p-item">📱 GenVita App</div>
+            <div class="p-item">🏥 50+ Bệnh viện liên kết</div>
+            <div class="p-item">⚡ Phê duyệt 48h</div>
+            <div class="p-item">💳 Cashless 100%</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about" id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-image-wrap">
+                <div class="main-img">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Tư vấn viên Generali">
+                </div>
+                <div class="accent-card">
+                    <div class="num">190+</div>
+                    <div class="lbl">Năm bảo vệ vững chắc</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-tag"><i class="fas fa-circle"></i> VỀ CHÚNG TÔI</div>
+                <h3>Tại sao chọn Hoa Mai Vàng?</h3>
+                <p>Với định vị "Bảo hiểm Châu Âu — Giá Việt Nam", chúng tôi hiểu rõ nhu cầu, văn hóa và tập quán của từng vùng miền, mang đến dịch vụ tận tâm và cá nhân hóa cho từng khách hàng tại 3 tỉnh Hà Nam, Nam Định, Ninh Bình.</p>
+                <div class="about-features">
+                    <div class="about-feat">
+                        <i class="fas fa-tag"></i>
+                        <span>Giá rẻ hơn 20-35% so với đối thủ</span>
+                    </div>
+                    <div class="about-feat">
+                        <i class="fas fa-bolt"></i>
+                        <span>Phê duyệt hồ sơ chỉ 48 giờ</span>
+                    </div>
+                    <div class="about-feat">
+                        <i class="fas fa-hospital"></i>
+                        <span>Cashless tại 50+ bệnh viện</span>
+                    </div>
+                    <div class="about-feat">
+                        <i class="fas fa-headset"></i>
+                        <span>Hotline 24/7 tư vấn y tế</span>
+                    </div>
+                    <div class="about-feat">
+                        <i class="fas fa-users"></i>
+                        <span>Đội ngũ tư vấn trẻ, năng động</span>
+                    </div>
+                    <div class="about-feat">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>App GenVita quản lý online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== VITA PRODUCTS GALLERY ===== -->
+<section class="section vita-gallery">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> SẢN PHẨM GENERALI VITA</div>
+            <h2 class="section-title">Hệ sinh thái sản phẩm VITA</h2>
+            <p class="section-subtitle">Sát cánh bên bạn trên từng chặng đường: Giáo dục - Độc thân - Gia đình - Hưu trí</p>
+        </div>
+        <div class="vita-grid">
+            <div class="vita-item">
+                <img src="https://generali.vn/_next/image?url=https%3A%2F%2Fnginx-cms-svc%2Fuploads%2FBanner_VITA_DTTV_1_f66c30f43a.png&w=640&q=75" alt="VITA Đầu Tư Thịnh Vượng">
+                <div class="vita-overlay">
+                    <h4>VITA - Đầu Tư Thịnh Vượng</h4>
+                    <p>Bảo hiểm liên kết đơn vị</p>
+                </div>
+            </div>
+            <div class="vita-item">
+                <img src="https://generali.vn/_next/image?url=https%3A%2F%2Fnginx-cms-svc%2Fuploads%2FBanner_VITA_Ngay_Mai_Vung_Chac_72bec8ebbd.png&w=640&q=75" alt="VITA Ngày Mai Vững Chắc">
+                <div class="vita-overlay">
+                    <h4>VITA - Ngày Mai Vững Chắc</h4>
+                    <p>Tích lũy tài chính ổn định</p>
+                </div>
+            </div>
+            <div class="vita-item">
+                <img src="https://generali.vn/_next/image?url=https%3A%2F%2Fnginx-cms-svc%2Fuploads%2FBanner_VITA_Suc_Khoe_Vang_aa975a2495.png&w=640&q=75" alt="VITA Sức Khỏe Vàng">
+                <div class="vita-overlay">
+                    <h4>VITA - Sức Khỏe Vàng</h4>
+                    <p>Bảo hiểm sức khỏe cá nhân</p>
+                </div>
+            </div>
+            <div class="vita-item">
+                <img src="https://generali.vn/_next/image?url=https%3A%2F%2Fnginx-cms-svc%2Fuploads%2FBanner_VITA_An_Vui_Nhu_y_e7e19e8ca0.png&w=640&q=75" alt="VITA An Vui Như Ý">
+                <div class="vita-overlay">
+                    <h4>VITA - An Vui Như Ý 2.0</h4>
+                    <p>Bảo vệ toàn diện, chi phí vừa tầm</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section products" id="products">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> GÓI BẢO HIỂM ĐỘC QUYỀN</div>
+            <h2 class="section-title">3 Gói "Golden Triangle" chủ lực</h2>
+            <p class="section-subtitle">Thiết kế riêng cho nhu cầu gia đình, sức khỏe và doanh nghiệp tại khu vực 3 tỉnh</p>
+        </div>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1536640712-4d4c36ff0e4e?w=600&q=80" alt="Gen Smart Family">
+                </div>
+                <div class="product-header">
+                    <div class="product-icon red"><i class="fas fa-home"></i></div>
+                    <h3>Gen Smart Family</h3>
+                    <div class="product-sub">Bảo vệ gia đình thông minh</div>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Tử vong/TPT: 500 triệu - 1 tỷ VNĐ</li>
+                        <li><i class="fas fa-check"></i> Tai nạn: x2 số tiền bảo hiểm</li>
+                        <li><i class="fas fa-check"></i> Bệnh hiểm nghèo: 200-500 triệu</li>
+                        <li><i class="fas fa-check"></i> Nội trú: 20-50 triệu/năm</li>
+                        <li><i class="fas fa-check"></i> Ngoại trú + Thai sản + Nha khoa</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="from">Chỉ từ</span>
+                        <span class="amount">2.8tr</span>
+                        <span class="unit">/năm</span>
+                    </div>
+                    <a href="#contact" class="product-btn outline">Tìm hiểu thêm →</a>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card featured">
+                <div class="product-badge">PHỔ BIẾN NHẤT</div>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=600&q=80" alt="Gen Health Plus">
+                </div>
+                <div class="product-header">
+                    <div class="product-icon gold"><i class="fas fa-heart"></i></div>
+                    <h3>Gen Health Plus</h3>
+                    <div class="product-sub">Thẻ sức khỏe cao cấp</div>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Cashless 100% tại 50+ bệnh viện</li>
+                        <li><i class="fas fa-check"></i> Nội trú: 100 triệu/năm</li>
+                        <li><i class="fas fa-check"></i> Khám chữa nước ngoài: 500 triệu</li>
+                        <li><i class="fas fa-check"></i> Telemedicine & Second Opinion</li>
+                        <li><i class="fas fa-check"></i> Bác sĩ gia đình riêng (năm đầu)</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="from">Chỉ từ</span>
+                        <span class="amount">1.8tr</span>
+                        <span class="unit">/năm</span>
+                    </div>
+                    <a href="#contact" class="product-btn primary">Đăng ký ngay →</a>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Gen Business Shield">
+                </div>
+                <div class="product-header">
+                    <div class="product-icon blue"><i class="fas fa-briefcase"></i></div>
+                    <h3>Gen Business Shield</h3>
+                    <div class="product-sub">Bảo vệ doanh nghiệp</div>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> Tài sản kinh doanh: 1-5 tỷ VNĐ</li>
+                        <li><i class="fas fa-check"></i> Trách nhiệm dân sự: 500tr - 2 tỷ</li>
+                        <li><i class="fas fa-check"></i> Gián đoạn kinh doanh: 200-500tr</li>
+                        <li><i class="fas fa-check"></i> BH cá nhân chủ DN: 1-3 tỷ</li>
+                        <li><i class="fas fa-check"></i> Tư vấn pháp lý miễn phí 12 tháng</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="from">Chỉ từ</span>
+                        <span class="amount">6.3tr</span>
+                        <span class="unit">/năm</span>
+                    </div>
+                    <a href="#contact" class="product-btn outline">Tìm hiểu thêm →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section why-us">
+    <div class="why-bg"></div>
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag" style="color:#ff6b6b;"><i class="fas fa-circle"></i> TẠI SAO CHỌN CHÚNG TÔI</div>
+            <h2 class="section-title">Lợi thế vượt trội của Generali</h2>
+            <p class="section-subtitle">Chất lượng châu Âu (190+ năm) — Giá cả Việt Nam — Dịch vụ địa phương</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-img">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=200&q=80" alt="Giá tốt">
+                </div>
+                <div class="why-icon"><i class="fas fa-coins"></i></div>
+                <h4>Giá tốt nhất khu vực</h4>
+                <p>Rẻ hơn 20-35% so với Bảo Việt, Prudential, AIA cùng quyền lợi tương đương</p>
+            </div>
+            <div class="why-card">
+                <div class="why-img">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=200&q=80" alt="Nhanh chóng">
+                </div>
+                <div class="why-icon"><i class="fas fa-rocket"></i></div>
+                <h4>Xử lý siêu nhanh</h4>
+                <p>Tư vấn trong ngày, phê duyệt 48h, bồi thường nhanh — hàng đầu thị trường</p>
+            </div>
+            <div class="why-card">
+                <div class="why-img">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=200&q=80" alt="Tận tâm">
+                </div>
+                <div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h4>Tận tâm địa phương</h4>
+                <p>Đội ngũ agent trẻ, hiểu rõ văn hóa và nhu cầu từng vùng miền</p>
+            </div>
+            <div class="why-card">
+                <div class="why-img">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&q=80" alt="Công nghệ">
+                </div>
+                <div class="why-icon"><i class="fas fa-laptop-medical"></i></div>
+                <h4>Công nghệ hiện đại</h4>
+                <p>App GenVita, AI 24/7, Telemedicine, quản lý hợp đồng online, cashless</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<section class="section comparison">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> SO SÁNH GIÁ</div>
+            <h2 class="section-title">Generali rẻ hơn bao nhiêu?</h2>
+            <p class="section-subtitle">So sánh minh bạch với các đối thủ chính tại khu vực</p>
+        </div>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th class="highlight-col">Generali ⭐</th>
+                    <th>Bảo Việt</th>
+                    <th>Prudential</th>
+                    <th>AIA</th>
+                    <th>Lợi thế</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Family Plan</td>
+                    <td class="highlight-col">5.5tr/năm</td>
+                    <td>7.2tr/năm</td>
+                    <td>8.1tr/năm</td>
+                    <td>6.8tr/năm</td>
+                    <td><span class="advantage">Rẻ hơn 24-32%</span></td>
+                </tr>
+                <tr>
+                    <td>Health Card</td>
+                    <td class="highlight-col">4.8tr/năm</td>
+                    <td>6.5tr/năm</td>
+                    <td>7.8tr/năm</td>
+                    <td>6.2tr/năm</td>
+                    <td><span class="advantage">Rẻ hơn 23-38%</span></td>
+                </tr>
+                <tr>
+                    <td>Business</td>
+                    <td class="highlight-col">13.6tr/năm</td>
+                    <td>18.5tr/năm</td>
+                    <td>21.2tr/năm</td>
+                    <td>16.8tr/năm</td>
+                    <td><span class="advantage">Rẻ hơn 19-36%</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ===== COVERAGE ===== -->
+<section class="section coverage" id="coverage">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> KHU VỰC HOẠT ĐỘNG</div>
+            <h2 class="section-title">Phủ sóng 3 tỉnh thành</h2>
+            <p class="section-subtitle">Mạng lưới CTV tại 100% xã/phường, dịch vụ tận nơi cho mọi khách hàng</p>
+        </div>
+        <div class="coverage-grid">
+            <div class="coverage-card">
+                <div class="cov-img">
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52571021e23?w=600&q=80" alt="Hà Nam - Khu công nghiệp">
+                </div>
+                <div class="cov-body">
+                    <h4>🏭 Hà Nam</h4>
+                    <p class="pop">~850,000 dân • Công nghiệp & Nông nghiệp</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check-circle"></i> Gói cho công nhân FDI (Samsung, Honda)</li>
+                        <li><i class="fas fa-check-circle"></i> Bảo hiểm nông nghiệp + gia đình</li>
+                        <li><i class="fas fa-check-circle"></i> Cashless tại BV Đa khoa Hà Nam</li>
+                        <li><i class="fas fa-check-circle"></i> Tư vấn tại KCN Đồng Văn, Châu Sơn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="cov-img">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Nam Định - Dệt may">
+                </div>
+                <div class="cov-body">
+                    <h4>🧵 Nam Định</h4>
+                    <p class="pop">~1,900,000 dân • Dệt may & Thủy sản</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check-circle"></i> Package cho chủ DN dệt may</li>
+                        <li><i class="fas fa-check-circle"></i> Bảo hiểm linh hoạt theo mùa vụ</li>
+                        <li><i class="fas fa-check-circle"></i> Mạng lưới 15+ điểm tư vấn</li>
+                        <li><i class="fas fa-check-circle"></i> Combo DN + cá nhân cho chủ DN</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="cov-img">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80" alt="Ninh Bình - Du lịch">
+                </div>
+                <div class="cov-body">
+                    <h4>⛰️ Ninh Bình</h4>
+                    <p class="pop">~970,000 dân • Du lịch & Nông nghiệp</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check-circle"></i> BH cho homestay, nhà hàng, KS</li>
+                        <li><i class="fas fa-check-circle"></i> Gói riêng cho HDV & dịch vụ du lịch</li>
+                        <li><i class="fas fa-check-circle"></i> Tràng An, Bái Đính, Tam Cốc</li>
+                        <li><i class="fas fa-check-circle"></i> Phủ sóng 8 huyện/thành phố</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROMOTION ===== -->
+<section class="section promo" id="promo">
+    <div class="promo-bg"></div>
+    <div class="promo-inner">
+        <div class="promo-badge">🔥 ƯU ĐÃI GOLDEN LAUNCH — CHỈ CÓ TẠI Q2/2026</div>
+        <h2>100 khách hàng đầu tiên<br>Giảm 25% phí năm đầu</h2>
+        <p>Đừng bỏ lỡ cơ hội sở hữu bảo hiểm Generali với mức giá ưu đãi chưa từng có tại khu vực Hà Nam - Nam Định - Ninh Bình</p>
+        <div class="promo-boxes">
+            <div class="promo-box">
+                <div class="p-icon">💰</div>
+                <h4>Giảm 25% phí năm đầu</h4>
+                <p>Áp dụng cho 100 KH đầu tiên đăng ký trước 30/06/2026</p>
+            </div>
+            <div class="promo-box">
+                <div class="p-icon">💳</div>
+                <h4>Tặng Gen Health Card 12 tháng</h4>
+                <p>Thẻ khám chữa bệnh cashless tại 50+ bệnh viện</p>
+            </div>
+            <div class="promo-box">
+                <div class="p-icon">🏥</div>
+                <h4>Miễn phí khám sức khỏe gia đình</h4>
+                <p>Gói khám tổng quát cho cả gia đình tại BV liên kết</p>
+            </div>
+        </div>
+        <a href="#contact" class="btn-white">
+            <i class="fas fa-gift"></i> Nhận ưu đãi ngay
+        </a>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> KHÁCH HÀNG NÓI GÌ</div>
+            <h2 class="section-title">Được tin tưởng bởi hàng ngàn gia đình</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="quote">"Phí bảo hiểm rẻ hơn Bảo Việt rất nhiều mà quyền lợi tốt hơn. Nhân viên tư vấn nhiệt tình, hồ sơ được duyệt chỉ sau 2 ngày. Rất hài lòng!"</div>
+                <div class="author">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Chị Thanh Hương">
+                    </div>
+                    <div class="author-info">
+                        <div class="name">Chị Thanh Hương</div>
+                        <div class="role">Giáo viên • TP. Ninh Bình</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="quote">"Công nhân Samsung chúng tôi cần bảo hiểm giá hợp lý. Gói của Generali Hoa Mai Vàng là phù hợp nhất, cashless khám bệnh rất tiện lợi."</div>
+                <div class="author">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Anh Minh Đức">
+                    </div>
+                    <div class="author-info">
+                        <div class="name">Anh Minh Đức</div>
+                        <div class="role">Công nhân Samsung • Hà Nam</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <div class="quote">"Tôi mua combo bảo hiểm cho cả xưởng dệt may và gia đình. Được tặng thêm tư vấn pháp lý miễn phí, rất đáng giá so với số tiền bỏ ra."</div>
+                <div class="author">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Anh Lâm Quốc">
+                    </div>
+                    <div class="author-info">
+                        <div class="name">Anh Lâm Quốc</div>
+                        <div class="role">Chủ DN dệt may • Nam Định</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact" id="contact">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-circle"></i> LIÊN HỆ TƯ VẤN</div>
+            <h2 class="section-title">Nhận tư vấn miễn phí ngay hôm nay</h2>
+            <p class="section-subtitle">Đội ngũ tư vấn viên sẽ liên hệ bạn trong vòng 30 phút</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Công ty TNHH Hoa Mai Vàng</h3>
+                <p>Đại lý chính thức Generali Vietnam tại khu vực Hà Nam - Nam Định - Ninh Bình. Chúng tôi luôn sẵn sàng tư vấn và hỗ trợ bạn mọi lúc, mọi nơi.</p>
+                <div class="contact-map">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80" alt="Bản đồ khu vực">
+                </div>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="ci-text">
+                            <div class="label">Trụ sở chính</div>
+                            <div class="value">Hà Nam - Nam Định - Ninh Bình</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="ci-text">
+                            <div class="label">Hotline 24/7</div>
+                            <div class="value">1900 xxxx xx</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="ci-text">
+                            <div class="label">Email</div>
+                            <div class="value">info@hoamaivang-generali.vn</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h4>📝 Đăng ký tư vấn miễn phí</h4>
+                <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký! Chúng tôi sẽ liên hệ bạn trong 30 phút.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Họ và tên *</label>
+                            <input type="text" placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Số điện thoại *</label>
+                            <input type="tel" placeholder="0912 345 678" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="email@example.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Khu vực *</label>
+                            <select required>
+                                <option value="">-- Chọn tỉnh --</option>
+                                <option>Hà Nam</option>
+                                <option>Nam Định</option>
+                                <option>Ninh Bình</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Sản phẩm quan tâm</label>
+                            <select>
+                                <option value="">-- Chọn gói --</option>
+                                <option>Gen Smart Family</option>
+                                <option>Gen Health Plus</option>
+                                <option>Gen Business Shield</option>
+                                <option>VITA - Đầu Tư Thịnh Vượng</option>
+                                <option>VITA - Sức Khỏe Vàng</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ghi chú</label>
+                        <textarea placeholder="Bạn cần tư vấn thêm về vấn đề gì?"></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i> Gửi yêu cầu tư vấn
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <img src="https://generali.vn/_next/image?url=https%3A%2F%2Fnginx-cms-svc%2Fuploads%2FLOGO_NGANG_W_790f2b57f4.svg&w=128&q=75" alt="Generali" style="height:36px;">
+                    <div>
+                        <div style="font-size:18px;font-weight:800;color:white;">HOA MAI VÀNG</div>
+                        <div style="font-size:11px;letter-spacing:1px;opacity:0.6;">ĐẠI LÝ GENERALI VIETNAM</div>
+                    </div>
+                </div>
+                <p>Công ty TNHH Hoa Mai Vàng — Đại lý bảo hiểm Generali chính thức tại khu vực Hà Nam, Nam Định, Ninh Bình. Chất lượng châu Âu, giá cả Việt Nam.</p>
+            </div>
+            <div>
+                <h5>Sản phẩm</h5>
+                <ul>
+                    <li><a href="#">VITA - Đầu Tư Thịnh Vượng</a></li>
+                    <li><a href="#">VITA - Ngày Mai Vững Chắc</a></li>
+                    <li><a href="#">VITA - Sức Khỏe Vàng</a></li>
+                    <li><a href="#">VITA - An Vui Như Ý</a></li>
+                    <li><a href="#">Gen Health Card</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Hỗ trợ</h5>
+                <ul>
+                    <li><a href="#">Hướng dẫn đóng phí</a></li>
+                    <li><a href="#">Giải quyết quyền lợi</a></li>
+                    <li><a href="#">Danh sách BV bảo lãnh</a></li>
+                    <li><a href="#">Dịch vụ hợp đồng</a></li>
+                    <li><a href="#">Chăm sóc khách hàng</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Kết nối</h5>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fas fa-comment-dots"></i> Zalo OA</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    <li><a href="#"><i class="fas fa-phone-alt"></i> 1900 xxxx xx</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Công ty TNHH Hoa Mai Vàng — Đại lý chính thức Generali Vietnam</div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fas fa-comment-dots"></i></a>
+                <a href="#"><i class="fas fa-phone-alt"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== FLOATING CTA ===== -->
+<div class="floating-cta">
+    <a href="#" class="float-btn zalo" title="Chat Zalo"><i class="fas fa-comment-dots"></i></a>
+    <a href="tel:1900000000" class="float-btn phone" title="Gọi ngay"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('.navbar');
+        nav.style.boxShadow = window.scrollY > 50
+            ? '0 4px 30px rgba(0,0,0,0.12)'
+            : '0 2px 20px rgba(0,0,0,0.08)';
+    });
+
+    // Mobile menu toggle
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+        const links = document.querySelector('.nav-links');
+        if (links.style.display === 'flex') {
+            links.style.display = 'none';
+        } else {
+            links.style.display = 'flex';
+            links.style.flexDirection = 'column';
+            links.style.position = 'absolute';
+            links.style.top = '70px';
+            links.style.left = '0';
+            links.style.right = '0';
+            links.style.background = 'white';
+            links.style.padding = '20px';
+            links.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+            links.style.borderRadius = '0 0 16px 16px';
+        }
+    });
+
+    // Smooth reveal animation on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.product-card, .why-card, .coverage-card, .testimonial-card, .vita-item, .promo-box, .about-feat').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Counter animation
+    function animateCounters() {
+        document.querySelectorAll('.hero-stat-num').forEach(el => {
+            const text = el.textContent;
+            if (text.includes('+') || text.includes('tỉnh')) return;
+        });
+    }
+    animateCounters();
+</script>
+
+</body>
+</html>
